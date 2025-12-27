@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html class="main">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Construct — Заказы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="main_index">
+<header>
+  <h1>Food Construct</h1>
+  <nav>
+    <a href="index.html">О нас</a>
+    <a href="create.html">Собрать ланч</a>
+    <a href="checkout.html">Оформить заказ</a>
+    <a href="orders.html">Заказы</a>
+    <a href="#footer">Контакты</a>
+  </nav>
+</header>
+
+<main>
+  <h2 class="page-title">История заказов</h2>
+
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Дата оформления</th>
+        <th>Состав заказа</th>
+        <th>Стоимость</th>
+        <th>Время доставки</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody id="orders-body"></tbody>
+  </table>
+
+  <p id="orders-empty" class="empty-text" style="display:none">
+    Заказов пока нет
+  </p>
+</main>
+
+<footer id="footer">
+  <p class="foot">Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+</footer>
+
+<!-- ================= ПРОСМОТР ================= -->
+<div class="modal-overlay" id="modal-view">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Просмотр заказа</h3>
+      <button class="modal-x" data-close>&times;</button>
+    </div>
+
+    <div class="modal-body" id="view-content"></div>
+
+    <div class="modal-foot">
+      <button class="btn" data-close>Ок</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= РЕДАКТИРОВАНИЕ ================= -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Редактирование заказа</h3>
+      <button class="modal-x" data-close>&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <form id="edit-form" class="modal-form">
+        <input type="hidden" id="edit-id">
+
+        <label>Имя
+          <input id="edit-name" required>
+        </label>
+
+        <label>Email
+          <input type="email" id="edit-email" required>
+        </label>
+
+        <label>Телефон
+          <input id="edit-phone" required>
+        </label>
+
+        <label>Адрес доставки
+          <input id="edit-address" required>
+        </label>
+
+        <label>
+          <input type="radio" name="delivery_type" value="now" checked>
+          Как можно скорее
+        </label>
+
+        <label>
+          <input type="radio" name="delivery_type" value="by_time">
+          Ко времени
+        </label>
+
+        <label>Время доставки
+          <input type="time" id="edit-time" min="07:00" max="23:00" step="300">
+        </label>
+
+        <label>Комментарий
+          <textarea id="edit-comment"></textarea>
+        </label>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Отмена</button>
+      <button class="btn ok" id="save-edit">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= УДАЛЕНИЕ ================= -->
+<div class="modal-overlay" id="modal-delete">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Удаление заказа</h3>
+      <button class="modal-x" data-close>&times;</button>
+    </div>
+
+    <div class="modal-body">
+      Вы уверены, что хотите удалить заказ?
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn ghost" data-close>Отмена</button>
+      <button class="btn bad" id="confirm-delete">Да</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="dishes.js"></script>
+<script type="module" src="orders.js"></script>
+</body>
+</html>
